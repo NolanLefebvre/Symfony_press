@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="container register-page">
+    <h1>Créer un compte</h1>
+
+    {{ form_start(form, {'attr': {'class': 'register-form'}}) }}
+
+        <div class="form-fields">
+            {{ form_widget(form) }}
+        </div>
+
+        <button class="btn-submit" type="submit">S'inscrire</button>
+
+    {{ form_end(form) }}
+</div>
+{% endblock %}

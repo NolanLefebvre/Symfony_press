@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+<div class="categories-page">
+    <h1>Liste des catégories</h1>
+
+    {% if categories is not empty %}
+        <ul>
+            {% for category in categories %}
+                <li>
+                    <a href="{{ path('app_category', { id: category.id }) }}">
+                        {{ category.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucune catégorie trouvée.</p>
+    {% endif %}
+</div>
+{% endblock %}

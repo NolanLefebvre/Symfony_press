@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes articles{% endblock %}
+
+{% block body %}
+
+<div class="container my-articles-page">
+    <h1>Mes articles</h1>
+
+    {% if articles is not empty %}
+        <ul class="article-list">
+            {% for article in articles %}
+                <li class="article-item">
+                    <h2>{{ article.title }}</h2>
+
+                    <p class="article-meta">
+                        Publié le {{ article.createdAt|date('d/m/Y') }}
+                    </p>
+
+                    <p class="article-content">
+                        {{ article.content|length > 200 
+                            ? article.content|slice(0, 200) ~ '…' 
+                            : article.content
+                        }}
+                    </p>
+
+                    <div class="article-actions">
+                        <a href="{{ path('app_article', { slug: article.slug }) }}">
+                            Lire la suite
+                        </a>
+
+                        <form method="get"
+                              action="{{ path('app_Myarticle_edit', { id: article.id }) }}"
+                              style="display:inline-block;">
+                            <button type="submit" class="btn-edit">
+                                Modifier
+                            </button>
+                        </form>
+
+                        <form method="post"
+                              action="{{ path('app_Myarticle_delete', { id: article.id }) }}"
+                              onsubmit="return confirm('Supprimer cet article ?');"
+                              style="display:inline-block;">
+                            <input type="hidden" name="_token"
+                                   value="{{ csrf_token('delete' ~ article.id) }}">
+                            <button type="submit" class="btn-delete">
+                                Supprimer
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Tu n’as encore écrit aucun article.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

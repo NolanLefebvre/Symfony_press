@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des articles{% endblock %}
+
+{% block body %}
+<div class="article-list-page">
+    {% for art in articles %}
+        <div class="article-item">
+            <h2>{{ art.title }}</h2>
+            <p>{{ art.content }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
